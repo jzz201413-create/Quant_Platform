@@ -35,8 +35,5 @@ release/production/
 **/.env
 **/.env.*
 !**/.env.example
-.quant-platform/
-.codex-home/
-codex-work/
 final-test-work/
 *-test-work/

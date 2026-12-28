@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quant Platform Research"
+  short_description: "Coordinate local reproducible quantitative research"
+  default_prompt: "Use $quant-platform-research to plan and run a historical quantitative research study."
