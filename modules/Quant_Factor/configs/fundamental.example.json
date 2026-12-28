@@ -1,0 +1,42 @@
+{
+  "provider_uri": "/path/to/converted/qlib_provider",
+  "data_version": "replace-with-immutable-data-artifact-id",
+  "region": "cn",
+  "instruments": "all",
+  "segments": {
+    "train": ["2022-01-01", "2024-12-31"],
+    "valid": ["2025-01-01", "2025-12-31"],
+    "test": ["2026-01-01", "2026-12-28"]
+  },
+  "alpha158": true,
+  "windows": [5, 10, 20, 60],
+  "fundamental_fields": [
+    "fund_accruals_assets_ttm_q",
+    "fund_asset_growth_yoy_q",
+    "fund_cash_roa_ttm_avg_q",
+    "fund_current_ratio_q",
+    "fund_debt_assets_q",
+    "fund_debt_equity_q",
+    "fund_fcf_assets_ttm_q",
+    "fund_fcf_margin_ttm_q",
+    "fund_gross_margin_ttm_q",
+    "fund_net_margin_ttm_q",
+    "fund_ocf_margin_ttm_q",
+    "fund_ocf_profit_ttm_q",
+    "fund_operating_margin_ttm_q",
+    "fund_parent_profit_yoy_q",
+    "fund_revenue_yoy_q",
+    "fund_roa_ttm_q",
+    "fund_roa_ttm_avg_q",
+    "fund_roe_ttm_q",
+    "fund_roe_ttm_avg_q"
+  ],
+  "entry_lag": 1,
+  "holding_days": 1,
+  "min_assets": 5,
+  "min_days": 20,
+  "min_coverage": 0.8,
+  "max_correlation": 0.9,
+  "top_k": 20,
+  "kernels": 1
+}

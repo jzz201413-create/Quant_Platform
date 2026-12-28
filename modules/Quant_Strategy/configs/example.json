@@ -1,0 +1,38 @@
+{
+  "model_run":"../Quant_Factor/runs/model-run",
+  "raw_dir":"../Quant_Data/Quant_Data/Data/Raw/Stock_Daily",
+  "qfq_dir":"../Quant_Data/Quant_Data/Data/QFQ/Stock_Daily",
+  "calendar":"../Quant_Data/qlib_provider/calendars/day.txt",
+  "benchmark":"../data/CSI300_benchmark.csv",
+  "data_version":"replace-with-Quant_Data-artifact-version",
+  "sample_note":"Verify point-in-time universe, market calendar, adjustment conventions and benchmark methodology.",
+  "initial_capital":1000000,
+  "min_cross_section":20,
+  "models":[],
+  "top_ks":[10,20,30],
+  "rebalance_intervals":[1,5,10],
+  "weightings":["equal","rank"],
+  "buffers":[0,5],
+  "max_weight":0.1,
+  "min_scores":[null],
+  "costs":{
+    "commission_rate":0.0003,
+    "minimum_commission":5.0,
+    "transfer_rate":0.00001,
+    "stamp_sell_rate":0.0005,
+    "pre_20230828_stamp_sell_rate":0.001,
+    "slippage_rate":0.001,
+    "lot_size":100,
+    "max_participation":0.05,
+    "lock_tolerance_pct":0.35
+  },
+  "criteria":{
+    "min_days":60,
+    "min_fills":10,
+    "max_drawdown":0.25,
+    "require_benchmark_excess":true,
+    "stress_multiplier":2.0,
+    "min_score_coverage":0.8
+  },
+  "max_candidates":1024
+}

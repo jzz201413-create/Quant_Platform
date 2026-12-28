@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "data": {
+    "raw_dir": "../private_data/raw",
+    "qfq_dir": "../private_data/qfq",
+    "calendar": "../private_data/trading_days.txt",
+    "benchmark": "../private_data/benchmark.csv",
+    "fundamental_events_csv": null,
+    "data_version": "my-data-v1",
+    "source_note": "Record source, snapshot date, survivorship / revision limitations, and redistribution rights."
+  },
+  "segments": {"train": ["2022-01-01", "2024-12-31"], "valid": ["2025-01-01", "2025-12-31"], "test": ["2026-01-01", "2026-12-28"]},
+  "factor": {"instruments": "all", "region": "cn", "alpha158": false, "windows": [5,20], "min_assets": 5, "min_days": 20, "min_coverage": 0.15, "max_correlation": 0.95, "top_k": 12, "kernels": 1},
+  "model": {"threads": 1, "seed": 42},
+  "strategy": {"initial_capital": 1000000, "min_cross_section": 5, "top_ks": [2,3], "rebalance_intervals": [5,10], "weightings": ["equal","rank"], "buffers": [0,1], "max_weight": 0.5, "min_scores": [null,0.0], "criteria": {"min_days": 60, "min_fills": 10, "max_drawdown": 0.25, "require_benchmark_excess": true, "stress_multiplier": 2, "min_score_coverage": 0.8}, "sample_note": "Historical research only."}
+}

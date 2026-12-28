@@ -1,0 +1,21 @@
+{
+  "provider_uri": "/path/to/Quant_Data/Qlib/qfq/artifact",
+  "data_version": "replace-with-Quant_Data-artifact-id",
+  "region": "cn",
+  "instruments": "all",
+  "segments": {
+    "train": ["2016-12-05", "2022-12-31"],
+    "valid": ["2023-01-01", "2024-12-31"],
+    "test": ["2025-01-01", "2026-11-27"]
+  },
+  "entry_lag": 1,
+  "holding_days": 1,
+  "min_assets": 5,
+  "min_days": 20,
+  "min_coverage": 0.8,
+  "max_correlation": 0.9,
+  "top_k": 20,
+  "alpha158": true,
+  "windows": [5, 10, 20, 60],
+  "kernels": 1
+}

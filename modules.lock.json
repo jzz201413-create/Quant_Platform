@@ -1,0 +1,5 @@
+{
+  "Quant_Data":{"url":"https://github.com/jzz201413-create/Quant_Data.git","branch":"linux","commit":"6b20042273e5ef680003926c240559cdbd9cd697"},
+  "Quant_Factor":{"url":"https://github.com/jzz201413-create/Quant_Factor.git","branch":"main","commit":"bdd6ddf798b19102263b4fc462bb6dda7401af49"},
+  "Quant_Strategy":{"url":"https://github.com/jzz201413-create/Quant_Strategy.git","branch":"main","commit":"7899e610d868633de14fcb69f0790edaf7294cc2"}
+}

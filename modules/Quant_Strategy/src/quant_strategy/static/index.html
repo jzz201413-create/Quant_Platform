@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quant_strategy · 策略研究控制台</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2b;--panel2:#172238;--line:#26334b;--text:#e8eef8;--muted:#8fa0ba;--accent:#75a7ff;--good:#42c99a;--warn:#f0b45f;--bad:#f07878}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{background:#0e1627;border-right:1px solid var(--line);padding:25px 16px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#8ab6ff,#4778d8);display:grid;place-items:center;color:#071226;font-weight:900}
+.brand strong{display:block;font-size:15px;letter-spacing:.03em}.brand small{color:var(--muted)}
+.nav-label{color:#64748b;font-size:10px;font-weight:700;letter-spacing:.15em;padding:0 10px;margin-bottom:7px}.nav{display:grid;gap:5px}
+.nav button{text-align:left;border:0;background:transparent;color:#aab8ce;padding:11px 12px;border-radius:9px;display:flex;gap:11px;align-items:center}.nav button.active,.nav button:hover{background:#1a2943;color:white}.nav b{width:19px;text-align:center;color:#8eb4ff}
+.side-foot{margin-top:auto;color:#71829c;font-size:11px;padding:0 9px}
+main{min-width:0;padding:28px clamp(18px,3vw,42px) 48px;max-width:1600px;width:100%;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.eyebrow{font-size:11px;letter-spacing:.15em;color:var(--accent);font-weight:700}h1{font-size:26px;letter-spacing:-.03em;margin:4px 0}h2{font-size:17px;margin:0 0 15px}h3{font-size:14px;margin:0 0 10px;color:var(--accent)}
+.pill{border:1px solid var(--line);padding:7px 10px;border-radius:999px;color:var(--muted);font-size:12px;white-space:nowrap}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:6px}
+.panel{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:20px;margin-bottom:15px}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px}.field input,.field select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:#0b1323;color:var(--text);padding:10px 12px;outline:none}
+.field input:focus,.field select:focus,textarea:focus{border-color:var(--accent)}.wide{grid-column:1/-1}.checks{display:flex;flex-wrap:wrap;gap:12px;padding:9px 0}.checks label{display:flex;align-items:center;gap:5px;color:var(--text);font-size:13px}
+.btn{border:1px solid var(--line);background:#19263c;color:var(--text);padding:9px 13px;border-radius:8px}.btn.primary{background:var(--accent);color:#061528;font-weight:700;border-color:var(--accent)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.muted{color:var(--muted)}.small{font-size:12px}.banner{border-left:3px solid var(--warn);background:#271f18;padding:10px 13px;border-radius:5px;margin-bottom:14px;color:#efd0a2}
+.error{color:var(--bad);white-space:pre-wrap}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}details{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}summary{cursor:pointer;color:var(--accent);margin-bottom:14px}
+.view{display:none}.view.active{display:block}.scroll{overflow:auto}.table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:12px}.table th,.table td{padding:10px 11px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);background:var(--panel2);font-weight:600}.table tbody tr:hover{background:#19243a}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.metric{padding:14px;background:#0e1728;border:1px solid var(--line);border-radius:9px}.metric strong{display:block;font-size:22px;margin-top:5px}.metric span{font-size:11px;color:var(--muted)}.progress{height:8px;background:#233049;border-radius:10px;overflow:hidden}.progress b{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+pre{font:12px/1.6 ui-monospace,monospace;overflow:auto;max-height:470px;white-space:pre-wrap;word-break:break-word;background:#0b1323;border:1px solid var(--line);border-radius:8px;padding:13px}
+#chart{width:100%;height:280px;background:#0b1323;border-radius:9px}.legend{display:flex;gap:18px;font-size:12px;margin:8px 0}.legend b{display:inline-block;width:10px;height:3px;margin:0 5px}.empty{padding:24px;text-align:center;color:var(--muted)}
+a{color:var(--accent)}@media(max-width:850px){.shell{grid-template-columns:1fr}aside{padding:12px;gap:10px}aside .nav{display:flex;overflow:auto}.side-foot,.nav-label{display:none}.nav button{white-space:nowrap}.grid,.grid3{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}main{padding:18px}.top h1{font-size:21px}}
+</style>
+</head>
+<body><div class="shell">
+<aside><div class="brand"><div class="logo">QS</div><div><strong>Quant_strategy</strong><small>策略研究控制台</small></div></div>
+<div><div class="nav-label">WORKFLOW</div><nav class="nav">
+<button class="active" data-view="config"><b>⚙</b>策略配置</button><button data-view="jobs"><b>◷</b>运行记录</button><button data-view="results"><b>▥</b>收益与风险</button><button data-view="ai"><b>◇</b>AI 分析资料</button>
+</nav></div><div class="side-foot">QUANT PLATFORM · STRATEGY<br>仅本地运行 · 不连接券商</div></aside>
+<main><div class="top"><div><div class="eyebrow">QUANT RESEARCH / STRATEGY</div><h1 id="pageTitle">策略组合与回测</h1><div class="muted">Quant_Data → Quant_Factor → Quant_strategy</div></div><div class="pill"><span class="dot"></span><span id="health">本地服务</span></div></div>
+<section id="config" class="view active"><div class="banner">仅研究用途：在验证期筛选并冻结参数，再检验样本外收益；没有合格策略时返回明确拒绝，不执行实盘交易。</div>
+<div class="panel"><div class="bar"><h2>01 · 数据与预测输入</h2><button id="inspect" class="btn">读取模型信息</button></div>
+<div class="grid">
+<label class="field wide">Quant_Factor 模型产物目录<input id="model_run" placeholder="/path/to/quant_factor/runs/model-run" required></label>
+<label class="field">Quant_Data 原始价格目录 Raw<input id="raw_dir" placeholder="/path/to/Data/Raw/Stock_Daily"></label>
+<label class="field">Quant_Data 前复权目录 QFQ<input id="qfq_dir" placeholder="/path/to/Data/QFQ/Stock_Daily"></label>
+<label class="field">交易日历（TXT 或 CSV）<input id="calendar" placeholder="/path/to/calendars/day.txt"></label>
+<label class="field">基准指数 CSV / Parquet（建议）<input id="benchmark" placeholder="/path/to/CSI300.csv"></label>
+<label class="field wide">数据版本 / 来源说明<input id="data_version" value="research-artifact-v1"></label>
+<label class="field wide">样本限制说明<input id="sample_note" value="研究数据；历史成分股及完整时点信息需独立核验。"></label>
+</div><pre id="modelInfo" hidden></pre></div>
+<div class="panel"><h2>02 · 策略参数网格</h2><div class="grid3">
+<label class="field">模型（逗号分隔，空=全部）<input id="models" placeholder="ridge,lightgbm"></label>
+<label class="field">Top-K 网格<input id="top_ks" value="5,10,20"></label>
+<label class="field">调仓间隔（交易日）<input id="rebalance_intervals" value="1,5,10"></label>
+<label class="field">排名缓冲网格<input id="buffers" value="0,5"></label>
+<label class="field">单股目标权重上限（0—1）<input id="max_weight" value="1" type="number" step=".01"></label>
+<label class="field">最低预测分数（none 或数字）<input id="min_scores" value="none"></label>
+<label class="field">初始资金（元）<input id="initial_capital" type="number" value="1000000"></label>
+<label class="field">最小横截面股票数<input id="min_cross_section" type="number" value="5"></label>
+<label class="field">最大候选组合数<input id="max_candidates" type="number" value="1024"></label></div>
+<div class="checks"><label><input class="weight" type="checkbox" value="equal" checked>等权</label><label><input class="weight" type="checkbox" value="rank" checked>排名权重</label><label><input class="weight" type="checkbox" value="positive_score">正预测分数权重</label></div>
+<details><summary>交易成本与执行约束</summary><div class="grid3">
+<label class="field">佣金率<input id="commission_rate" type="number" value=".0003" step=".00001"></label>
+<label class="field">最小佣金（元）<input id="minimum_commission" type="number" value="5" step=".01"></label>
+<label class="field">过户费率<input id="transfer_rate" type="number" value=".00001" step=".00001"></label>
+<label class="field">卖出印花税率<input id="stamp_sell_rate" type="number" value=".0005" step=".0001"></label>
+<label class="field">滑点率<input id="slippage_rate" type="number" value=".001" step=".0001"></label>
+<label class="field">买入手数<input id="lot_size" type="number" value="100"></label>
+<label class="field">最大单日成交额参与率<input id="max_participation" type="number" value=".05" step=".01"></label>
+</div></details>
+<details open><summary>验证门槛与压力测试</summary><div class="grid3">
+<label class="field">最低回测天数<input id="min_days" type="number" value="60"></label>
+<label class="field">最低成交订单数<input id="min_fills" type="number" value="10"></label>
+<label class="field">最大允许回撤（0—1）<input id="max_drawdown" type="number" value=".25" step=".01"></label>
+<label class="field">费用压力倍数<input id="stress_multiplier" type="number" value="2" step=".5"></label>
+<label class="field">最低信号覆盖率<input id="min_score_coverage" value=".8" type="number" step=".01"></label>
+<label class="checks"><input type="checkbox" id="require_benchmark_excess" checked>要求跑赢基准</label>
+</div></details></div>
+<div class="panel bar"><div><strong>03 · 开始研究</strong><div class="muted small">每次运行自动生成独立产物目录。参数筛选不会使用测试期。</div></div><button id="submit" class="btn primary">运行策略研究</button></div><div id="configError" class="error"></div></section>
+<section id="jobs" class="view"><div class="panel"><div class="bar"><h2>后台运行任务</h2><button class="btn" id="jobRefresh">刷新</button></div><div id="jobList"><div class="empty">暂无任务</div></div></div><div class="panel"><h2>已保存研究产物</h2><div class="scroll" id="runList"></div></div></section>
+<section id="results" class="view"><div class="panel bar"><h2>回测结果</h2><label class="field"><select class="runSelect"></select></label></div><div id="resultsEmpty" class="panel empty">选择已完成运行，查看验证期及冻结策略的测试期指标。</div>
+<div id="resultsContent" hidden><div class="panel"><div class="bar"><h2 id="statusText">研究状态</h2><div class="pill" id="universe"></div></div><div id="statusNote" class="muted"></div><div class="metrics" id="metrics"></div></div>
+<div id="chartPanel" class="panel"><div class="bar"><h2>收益曲线</h2><select id="chartSplit"><option value="test_selected">测试期</option><option value="validation_selected">验证期</option></select></div><svg id="chart" viewBox="0 0 800 280" preserveAspectRatio="none"></svg><div class="legend"><span><b style="background:#75a7ff"></b>策略净值</span><span><b style="background:#f0b45f"></b>基准净值</span></div></div>
+<div class="panel"><h2>验证期候选（净收益排名，仅供诊断）</h2><div class="scroll" id="comparison"></div></div></div></section>
+<section id="ai" class="view"><div class="panel bar"><h2>AI 解释收益的证据包</h2><select class="runSelect"></select></div><div class="panel"><div class="bar"><h2>可供助手使用的关键结果</h2><button class="btn" id="copyEvidence">复制 JSON</button></div><pre id="evidence">选择研究结果。</pre></div>
+<div class="panel"><div class="bar"><h2>分析提示词</h2><button class="btn" id="copyPrompt">复制提示词</button></div><pre id="prompt">选择研究结果。</pre></div><div class="panel"><h2>下载详细证据</h2><div id="artifactLinks" class="controls"></div></div></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);const titles={config:"策略组合与回测",jobs:"运行记录",results:"收益与风险",ai:"AI 分析资料"};
+let selectedRun="",runData=null;
+async function api(url,opt){const r=await fetch(url,opt);if(!r.ok){let e;try{e=await r.json()}catch{e={detail:r.statusText}}throw new Error(typeof e.detail==="string"?e.detail:JSON.stringify(e.detail))}return r.json()}
+function nav(view){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));document.querySelectorAll(".view").forEach(el=>el.classList.toggle("active",el.id===view));$("pageTitle").textContent=titles[view];if(view==="jobs")refreshJobs();if(view==="results"||view==="ai")refreshRuns()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>nav(b.dataset.view)));
+const value=id=>$(id).value.trim();const num=id=>Number(value(id));const list=(id,fn=x=>x)=>value(id).split(",").map(x=>x.trim()).filter(Boolean).map(fn);
+function config(){let obj={model_run:value("model_run"),raw_dir:value("raw_dir"),qfq_dir:value("qfq_dir"),calendar:value("calendar"),benchmark:value("benchmark")||null,data_version:value("data_version"),sample_note:value("sample_note"),initial_capital:num("initial_capital"),min_cross_section:num("min_cross_section"),models:list("models"),top_ks:list("top_ks",Number),rebalance_intervals:list("rebalance_intervals",Number),weightings:[...document.querySelectorAll(".weight:checked")].map(x=>x.value),buffers:list("buffers",Number),max_weight:num("max_weight"),min_scores:list("min_scores",x=>x.toLowerCase()==="none"?null:Number(x)),max_candidates:num("max_candidates"),costs:{},criteria:{}};
+["commission_rate","minimum_commission","transfer_rate","stamp_sell_rate","slippage_rate","lot_size","max_participation"].forEach(k=>obj.costs[k]=num(k));["min_days","min_fills","max_drawdown","stress_multiplier","min_score_coverage"].forEach(k=>obj.criteria[k]=num(k));obj.criteria.require_benchmark_excess=$("require_benchmark_excess").checked;return obj}
+$("inspect").onclick=async()=>{try{let r=await api("/api/inspect-model",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model_run:value("model_run")})});$("modelInfo").hidden=false;$("modelInfo").textContent=JSON.stringify(r,null,2)}catch(e){$("configError").textContent=e.message}};
+$("submit").onclick=async()=>{$("submit").disabled=true;$("configError").textContent="";try{await api("/api/jobs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(config())});nav("jobs")}catch(e){$("configError").textContent=e.message}finally{$("submit").disabled=false}};
+function node(tag,txt,cls){let x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x}
+function table(el,headers,rows){el.replaceChildren();const t=node("table",undefined,"table"),thead=node("thead"),hr=node("tr");headers.forEach(h=>hr.append(node("th",h)));thead.append(hr);t.append(thead);const body=node("tbody");rows.forEach(items=>{let row=node("tr");items.forEach(v=>{const td=node("td");if(v instanceof Node)td.append(v);else td.textContent=v===null||v===undefined?"—":String(v);row.append(td)});body.append(row)});t.append(body);el.append(t)}
+async function refreshJobs(){try{let j=await api("/api/jobs");let root=$("jobList");root.replaceChildren();if(!j.length)root.append(node("div","暂无任务","empty"));j.forEach(r=>{let box=node("div",undefined,"panel");let status=node("div",r.status+" · "+r.message,r.status==="SUCCESS"?"good":r.status==="FAILED"?"bad":"muted");box.append(node("strong",r.job_id.slice(0,10)),status,node("div",r.model_run,"muted small"));let b=node("div",undefined,"progress"),fill=node("b");fill.style.width=Math.min(100,100*r.current/Math.max(1,r.total))+"%";b.append(fill);box.append(b,node("div",r.current+"/"+r.total,"muted small"));if(r.error)box.append(node("div",r.error,"error"));if(r.status==="SUCCESS"){const link=node("button","查看结果","btn");link.onclick=()=>openRun(r.job_id);box.append(link)}root.append(box)});await refreshRuns()}catch(e){$("jobList").textContent=e.message}}
+$("jobRefresh").onclick=refreshJobs;
+async function refreshRuns(){try{let runs=await api("/api/runs");let rows=runs.map(r=>{let button=node("button","查看","btn");button.onclick=()=>openRun(r.id);return[r.id,r.status,r.created_at,button]});table($("runList"),["运行 ID","状态","时间","操作"],rows);document.querySelectorAll(".runSelect").forEach(x=>{let curr=selectedRun;x.replaceChildren(node("option","选择运行"));x.firstChild.value="";runs.forEach(r=>{let o=node("option",r.id+" · "+r.status);o.value=r.id;x.append(o)});x.value=curr})}catch(e){console.error(e)}}
+document.querySelectorAll(".runSelect").forEach(s=>s.onchange=()=>{selectedRun=s.value;if(selectedRun)loadRun()});
+async function openRun(id){selectedRun=id;nav("results");await refreshRuns();await loadRun()}
+const pct=v=>v==null?"—":(100*v).toFixed(2)+"%";const decimal=v=>v==null?"—":Number(v).toFixed(3);
+async function loadRun(){try{runData=await api("/api/runs/"+encodeURIComponent(selectedRun));let e=runData.evidence;$("resultsEmpty").hidden=true;$("resultsContent").hidden=false;$("statusText").textContent=e.status;$("statusText").className=e.status==="HISTORICAL_RESEARCH_CANDIDATE"?"good":"warn";
+$("universe").textContent="股票 "+e.universe_size+" · 候选 "+e.candidate_count;
+$("statusNote").textContent=e.test_evaluated?"策略已冻结后完成样本外检验；不保证实盘收益。":"无验证期合格策略；测试期未启用。";
+let ms=$("metrics");ms.replaceChildren();let x=e.test||e.validation||{};[["净收益率",pct(x.net_return)],["基准收益率",pct(x.benchmark_return)],["最大回撤",pct(x.max_drawdown)],["Sharpe",decimal(x.sharpe)]].forEach(([k,v])=>{let b=node("div",undefined,"metric");b.append(node("span",k),node("strong",v));ms.append(b)});
+table($("comparison"),["模型","Top-K","间隔","权重","净收益","超额","回撤","状态"],runData.tables.validation_top.map(x=>[x.model,x.top_k,x.rebalance_every,x.weighting,pct(x.net_return),pct(x.excess_return),pct(x.max_drawdown),x.validation_pass?"通过":x.rejection]));
+$("evidence").textContent=JSON.stringify(e,null,2);let fileRoot=$("artifactLinks");fileRoot.replaceChildren();runData.files.forEach(f=>{let a=node("a",f);a.href="/api/runs/"+encodeURIComponent(selectedRun)+"/artifact?name="+encodeURIComponent(f);a.className="btn";fileRoot.append(a)});
+let pr=await fetch("/api/runs/"+encodeURIComponent(selectedRun)+"/artifact?name=analysis_prompt.md");$("prompt").textContent=await pr.text();
+$("chartSplit").value=e.test_evaluated?"test_selected":"validation_selected";drawChart()}catch(e){$("resultsEmpty").hidden=false;$("resultsEmpty").textContent=e.message}}
+function drawChart(){let svg=$("chart");svg.replaceChildren();let points=runData?.tables[$("chartSplit").value]||[];
+function add(tag,attrs,text){const n=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text)n.textContent=text;svg.append(n)}
+if(!points.length){add("text",{x:400,y:140,fill:"#8fa0ba","text-anchor":"middle"},"没有可展示的冻结策略净值");return}
+let all=points.flatMap(p=>[p.nav,p.benchmark_nav]);let lo=Math.min(...all),hi=Math.max(...all);if(lo===hi){lo*=.99;hi*=1.01}let y=v=>250-(v-lo)/(hi-lo)*220,x=i=>44+i/Math.max(1,points.length-1)*736;
+for(let i=0;i<5;i++){let v=lo+(hi-lo)*i/4;add("line",{x1:44,x2:780,y1:y(v),y2:y(v),stroke:"#26334b"});add("text",{x:5,y:y(v)+4,fill:"#8fa0ba","font-size":10},Math.round(v/1000)+"k")}
+for(let [k,c] of [["nav","#75a7ff"],["benchmark_nav","#f0b45f"]])add("polyline",{points:points.map((p,i)=>x(i)+","+y(p[k])).join(" "),fill:"none",stroke:c,"stroke-width":2});
+add("text",{x:44,y:272,fill:"#8fa0ba","font-size":11},points[0].date);add("text",{x:780,y:272,fill:"#8fa0ba","font-size":11,"text-anchor":"end"},points.at(-1).date)}
+$("chartSplit").onchange=drawChart; $("copyEvidence").onclick=()=>navigator.clipboard.writeText($("evidence").textContent);$("copyPrompt").onclick=()=>navigator.clipboard.writeText($("prompt").textContent);
+setInterval(()=>{if($("jobs").classList.contains("active"))refreshJobs()},1800);api("/api/health").then(()=>$("health").textContent="本地服务在线").catch(()=>$("health").textContent="服务不可用");refreshRuns();
+</script>
+</body></html>

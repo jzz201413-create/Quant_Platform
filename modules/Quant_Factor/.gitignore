@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+runs/
+data/
+*.parquet
+
+config.local.json
+
+# Local fundamental data and research outputs
+fundamental_pilot/
+real_fundamental_pilot/
+converted/
+raw/
+l1_parquet/

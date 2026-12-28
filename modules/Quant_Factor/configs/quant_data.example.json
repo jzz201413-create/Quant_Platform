@@ -1,0 +1,5 @@
+{
+  "quant_data_config": "/path/to/Quant_Data/qlib_parameters.json",
+  "data_version": "replace-with-Quant_Data-artifact-id",
+  "top_k": 20
+}

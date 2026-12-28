@@ -1,0 +1,2 @@
+# Upstream code provenance
+The vendored original Quant_Data, Quant_Factor and Quant_Strategy software modules originate from Jiang Zizhou's public repositories at the commits listed in modules.lock.json. This integrated public repository is maintained under MIT for author's own software code. Upstream third-party notices (including Qlib/Microsoft and FinanceToolkit/Jeroen Bouma) remain in their original vendor folders. Dependencies retain their respective licenses. No market data redistribution rights are granted by the software license.

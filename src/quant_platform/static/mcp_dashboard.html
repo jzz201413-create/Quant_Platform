@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quant Platform • Research evidence</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f8fa;--surface:#fff;--text:#142433;--muted:#556574;--line:#dce5eb;--accent:#0f766e;--amber:#913f13;--danger:#a4262b}@media(prefers-color-scheme:dark){:root{--bg:#101923;--surface:#182634;--text:#eff5f9;--muted:#9eb2c5;--line:#344858;--accent:#65d5be;--amber:#ffd29c;--danger:#ff9ca0}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;font-size:14px}main{padding:16px;max-width:840px;margin:auto}.header{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{margin:0;font-size:19px;letter-spacing:-.4px}h2{font-size:15px;margin:0 0 8px}p{margin:7px 0;color:var(--muted);line-height:1.4}.card{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px;margin:12px 0}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:4px 8px;border-radius:14px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;padding:0;margin:12px 0}.steps li{border:1px solid var(--line);border-radius:7px;padding:8px;text-align:left;min-width:0;overflow-wrap:anywhere}.steps strong{display:block;font-size:12px}.steps small{font-size:10px;color:var(--muted)}.complete small{color:var(--accent)}.failed small{color:var(--danger)}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fact{border:1px solid var(--line);padding:10px;border-radius:8px}.fact b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.fact span{font-size:11px;color:var(--muted)}.analysis-synthetic{border:1px solid var(--amber);color:var(--amber);border-radius:8px;padding:9px;font-weight:700}.analysis-unverified{border:1px solid var(--line);padding:9px;border-radius:8px;color:var(--muted)}.table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;text-align:left;white-space:nowrap}th,td{padding:7px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}button{background:var(--surface);border:1px solid var(--line);border-radius:7px;color:var(--accent);font-weight:600;padding:7px 12px;cursor:pointer}button:disabled{opacity:.5;cursor:default}ul{padding-left:18px}#error{color:var(--danger);min-height:16px}#run{font-size:11px;overflow-wrap:anywhere}#outcome{font-weight:700;overflow-wrap:anywhere}@media(max-width:440px){.steps,.facts{grid-template-columns:repeat(2,1fr)}main{padding:10px}.header{flex-wrap:wrap}}
+</style></head><body><main>
+<div class="header"><div><h1>Quant Platform</h1><p>Quantitative research evidence</p></div><button id="refresh" disabled type="button">Refresh status</button></div>
+<p id="connection" role="status">Connecting to research workspace…</p><p id="error" role="alert"></p>
+<div class="card"><span class="tag">HISTORICAL RESEARCH ONLY</span><p id="run">No run selected</p><div id="provenance" class="analysis-unverified">Data source not yet verified</div><p id="status">Waiting for results</p><ol id="steps" class="steps"></ol><p id="outcome">No strategy result</p></div>
+<section class="card"><h2>Validation overview</h2><div id="facts" class="facts"></div><p id="validationNote">No final test result available.</p></section>
+<section class="card"><h2>Factor and model diagnostics</h2><p>Rank IC relationships evaluated by chronological split. These are descriptive research statistics, not trade signals.</p><div class="table" id="factors"></div><div class="table" id="models"></div></section>
+<section class="card"><h2>Research limitations</h2><ul id="limitations"></ul><p>Historical performance is not proof of future returns. No individual buying or selling recommendation.</p></section>
+</main><script>
+"use strict";
+const el=id=>document.getElementById(id), pending=new Map();
+let nextId=0, ready=false, currentRun=null, refreshing=false;
+function text(tag,value){const n=document.createElement(tag);n.textContent=String(value??"—");return n;}
+function notify(method,params){window.parent.postMessage({jsonrpc:"2.0",method,params},"*");}
+function request(method,params){return new Promise((resolve,reject)=>{const id=++nextId;const timer=setTimeout(()=>{pending.delete(id);reject(new Error("Request timed out"));},12000);pending.set(id,{resolve,reject,timer});window.parent.postMessage({jsonrpc:"2.0",id,method,params},"*");});}
+function number(v,kind="number"){if(typeof v!=="number"||!Number.isFinite(v))return "—";return kind==="pct"?(v*100).toFixed(2)+"%":Number.isInteger(v)?v.toLocaleString():v.toFixed(3);}
+function table(id,rows,keys,heading){let container=el(id);container.replaceChildren();container.append(text("h3",heading));if(!Array.isArray(rows)||!rows.length){container.append(text("p","Not available yet"));return;}let t=document.createElement("table"),h=document.createElement("tr");for(const [key,label,fmt] of keys){h.append(text("th",label));}t.append(h);for(const row of rows.slice(0,12)){let tr=document.createElement("tr");for(const [key,label,fmt] of keys)tr.append(text("td",fmt?number(row[key],fmt):row[key]));t.append(tr);}container.append(t);}
+function fact(container,label,value){const box=document.createElement("div");box.className="fact";box.append(text("b",value),text("span",label));container.append(box);}
+function render(response){
+ const d=response?.structuredContent;
+ if(!d||typeof d.run_id!=="string"||!d.workflow)return false;
+ currentRun=d.run_id;el("run").textContent="Run: "+currentRun;
+ const src=d.provenance?.source_kind||"unknown", synthetic=src==="synthetic";
+ el("provenance").className=synthetic?"analysis-synthetic":"analysis-unverified";
+ el("provenance").textContent=synthetic?"SYNTHETIC TEST ONLY — not real market evidence":"Data source: "+src+" • authenticity and rights not independently verified";
+ el("status").textContent="Workflow: "+(d.workflow.status||"UNKNOWN");
+ const steps=el("steps");steps.replaceChildren();
+ for(const [name,label] of [["data","01 Data"],["factor","02 Factors"],["model","03 Models"],["strategy","04 Strategy"]]){
+   const stage=(d.workflow.stages||[]).find(x=>x.name===name),status=stage?.status||"PENDING", item=document.createElement("li");
+   item.className=status==="COMPLETE"?"complete":status==="FAILED"?"failed":"";
+   item.append(text("strong",label),text("small",status));steps.append(item);
+ }
+ const m=d.metrics||{}, f=el("facts");f.replaceChildren();
+ el("outcome").textContent=m.outcome?"Research outcome: "+m.outcome:"No completed strategy result";
+ fact(f,"Candidate strategies",number(m.candidate_count));fact(f,"Validation pass",number(m.validation_pass_count));fact(f,"Positive benchmark excess",number(m.positive_benchmark_excess_count));
+ fact(f,"Highest validation net",number(m.highest_validation_net_return,"pct"));fact(f,"Same-window benchmark",number(m.same_period_benchmark_return,"pct"));fact(f,"Test evaluated",m.test_evaluated===true?"Yes":m.test_evaluated===false?"No":"—");
+ el("validationNote").textContent=m.test_evaluated===false?"Final strategy test not evaluated. Validation failure is a valid outcome.":(m.test_evaluated===true?"Final test completed; inspect research outcome, not just validation results.":"Strategy results pending.");
+ table("factors",d.factors,[["factor","Factor"],["train_rank_ic","Train Rank IC","number"],["valid_rank_ic","Valid Rank IC","number"],["valid_coverage","Coverage","pct"]],"Factors");
+ table("models",d.models,[["model","Model"],["train_rank_ic","Train Rank IC","number"],["valid_rank_ic","Valid Rank IC","number"],["valid_coverage","Coverage","pct"]],"Models");
+ const limits=el("limitations");limits.replaceChildren();for(const item of (m.limitations||[]).slice(0,10))limits.append(text("li",item));if(!limits.children.length)limits.append(text("li","No detailed strategy evidence available yet."));
+ el("refresh").disabled=!ready||refreshing;return true;
+}
+window.addEventListener("message",event=>{
+ if(event.source!==window.parent)return;const msg=event.data;if(!msg||msg.jsonrpc!=="2.0")return;
+ if(typeof msg.id==="number"){const p=pending.get(msg.id);if(!p)return;clearTimeout(p.timer);pending.delete(msg.id);if(msg.error)p.reject(new Error("MCP request failed"));else p.resolve(msg.result);return;}
+ if(msg.method==="ui/notifications/tool-result")render(msg.params);
+});
+async function initialize(){try{await request("ui/initialize",{appInfo:{name:"quant-platform-dashboard",version:"0.2.0-rc.1"},appCapabilities:{},protocolVersion:"2026-01-26"});notify("ui/notifications/initialized",{});ready=true;el("connection").textContent="Connected • read-only widget";el("refresh").disabled=!currentRun;}catch(e){el("connection").textContent="Widget connection unavailable. The structured research report can still be read in chat.";}}
+el("refresh").addEventListener("click",async()=>{if(!ready||!currentRun||refreshing)return;refreshing=true;el("refresh").disabled=true;el("error").textContent="";try{const r=await request("tools/call",{name:"show_research_dashboard",arguments:{run_id:currentRun}});if(r.isError||!render(r))throw new Error("unavailable");}catch(e){el("error").textContent="Could not refresh this run. Please try again.";}finally{refreshing=false;el("refresh").disabled=!ready;}});
+initialize();
+</script></body></html>
