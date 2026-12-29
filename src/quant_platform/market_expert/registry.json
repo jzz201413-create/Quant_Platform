@@ -1,0 +1,311 @@
+{
+  "relative_amount": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "raw_amount",
+      "trade_status",
+      "is_st"
+    ],
+    "units": "ratio",
+    "window": 20,
+    "bounds": [
+      5,
+      750
+    ],
+    "minimum": "90%",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "amihud_median": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "adj_close",
+      "raw_amount",
+      "trade_status",
+      "is_st"
+    ],
+    "units": "abs_log_per_million",
+    "window": 20,
+    "bounds": [
+      5,
+      750
+    ],
+    "minimum": "90%",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "turnover_median": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "turnover",
+      "trade_status",
+      "is_st"
+    ],
+    "units": "vendor_pct",
+    "window": 20,
+    "bounds": [
+      5,
+      750
+    ],
+    "minimum": "90%",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "trade_coverage": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "trade_status",
+      "raw_amount",
+      "adj_close",
+      "is_st"
+    ],
+    "units": "share",
+    "window": 5,
+    "bounds": [
+      5,
+      5
+    ],
+    "minimum": "200 statuses",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "index_return": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "index_close"
+    ],
+    "units": "ratio_change",
+    "window": 20,
+    "bounds": [
+      5,
+      750
+    ],
+    "minimum": "both endpoints",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "pool_breadth": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "adj_close",
+      "trade_status",
+      "is_st"
+    ],
+    "units": "share",
+    "window": 20,
+    "bounds": [
+      5,
+      750
+    ],
+    "minimum": "90%",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "index_realized_vol": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "index_close"
+    ],
+    "units": "log_sd",
+    "window": 20,
+    "bounds": [
+      5,
+      750
+    ],
+    "minimum": "complete",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "index_drawdown": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "index_close"
+    ],
+    "units": "fraction",
+    "window": 60,
+    "bounds": [
+      5,
+      750
+    ],
+    "minimum": "complete",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "industry_relative_return_dispersion": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "adj_close",
+      "industry",
+      "trade_status",
+      "is_st"
+    ],
+    "units": "log_iqr",
+    "window": 20,
+    "bounds": [
+      5,
+      750
+    ],
+    "minimum": "90%",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "industry_rank_persistence": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "adj_close",
+      "industry",
+      "trade_status",
+      "is_st"
+    ],
+    "units": "spearman",
+    "window": 20,
+    "bounds": [
+      5,
+      750
+    ],
+    "minimum": "90%",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "industry_residual_absorption": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "adj_close",
+      "industry",
+      "trade_status",
+      "is_st"
+    ],
+    "units": "trace_share",
+    "window": 20,
+    "bounds": [
+      20,
+      20
+    ],
+    "minimum": "21 complete prices, N=200",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "actual_limit_up_share": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "LIMIT_AUDIT"
+    ],
+    "units": "unknown",
+    "window": 20,
+    "bounds": [
+      20,
+      20
+    ],
+    "minimum": "NOT_IMPLEMENTED",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "actual_limit_down_share": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "LIMIT_AUDIT"
+    ],
+    "units": "unknown",
+    "window": 20,
+    "bounds": [
+      20,
+      20
+    ],
+    "minimum": "NOT_IMPLEMENTED",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "gap_weak_close_share": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "CA_AND_LIMIT_AUDIT"
+    ],
+    "units": "unknown",
+    "window": 20,
+    "bounds": [
+      20,
+      20
+    ],
+    "minimum": "NOT_IMPLEMENTED",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "high_turnover_stall_share": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "CA_AND_LIMIT_AUDIT"
+    ],
+    "units": "unknown",
+    "window": 20,
+    "bounds": [
+      20,
+      20
+    ],
+    "minimum": "NOT_IMPLEMENTED",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "formation_tail_head_activity_gap": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "NOT_IMPLEMENTED"
+    ],
+    "units": "unknown",
+    "window": 20,
+    "bounds": [
+      20,
+      20
+    ],
+    "minimum": "NOT_IMPLEMENTED",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "fixed_pool_amount_hhi": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "NOT_IMPLEMENTED"
+    ],
+    "units": "unknown",
+    "window": 20,
+    "bounds": [
+      20,
+      20
+    ],
+    "minimum": "NOT_IMPLEMENTED",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  },
+  "macro_expectations": {
+    "algorithm_version": "1.0",
+    "fields": [
+      "EXPECTATION_SOURCE"
+    ],
+    "units": "unknown",
+    "window": 20,
+    "bounds": [
+      20,
+      20
+    ],
+    "minimum": "NOT_IMPLEMENTED",
+    "params": {},
+    "dependencies": [],
+    "output": "number|UNKNOWN"
+  }
+}

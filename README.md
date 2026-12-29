@@ -67,3 +67,7 @@ Source code is vendored from original public repositories at baseline versions r
 The main branch is a locally validated beta; actual signed-in Codex inference requires the user's authorized account. Windows-native backend execution is not validated. Use Linux/WSL. The project is not a hosted ChatGPT marketplace plugin.
 
 MIT license for original software. Upstream Qlib and FinanceToolkit notices are preserved. Market data rights and third-party dependency licenses are separate.
+
+## 市场专家（合成课堂）
+
+新增本地市场专家菜单：两个声明式配置、证据卡、同输入参数对照及独立教学入口。仅合成研究，真实数据与执行保持关闭。详见 [市场专家使用说明](docs/market_expert.md)。

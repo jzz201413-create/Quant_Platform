@@ -21,6 +21,7 @@ where=["src"]
 
 [tool.setuptools.package-data]
 quant_platform=["static/*.html"]
+"quant_platform.market_expert"=["*.json","*.md","profiles/*.json","fixtures/*.json","frozen/baseline_market/*/*.json","skills/*/SKILL.md","tutorial/*.md"]
 
 [tool.pytest.ini_options]
 testpaths=["tests"]

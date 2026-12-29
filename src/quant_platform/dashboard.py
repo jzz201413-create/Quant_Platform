@@ -11,6 +11,8 @@ from pydantic import BaseModel, ConfigDict
 from .service import ResearchService
 from .datasets import DatasetStore
 from .codex_bridge import CodexBridge, CodexError
+from .market_expert_api import ExpertService, ExpertError, MAX_BODY
+from starlette.concurrency import run_in_threadpool
 
 class Start(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -25,9 +27,10 @@ class Seal(BaseModel):
     dataset_id: str
     confirmed: bool
 
-def create_app(service, component_links=False, codex=None):
+def create_app(service, component_links=False, codex=None, expert=None):
     token=secrets.token_urlsafe(32)
     store=DatasetStore(service.workspace)
+    expert=expert if expert is not None else ExpertService(service.modules)
     app=FastAPI(title="Quant Platform",docs_url=None,redoc_url=None,openapi_url=None)
     app.add_middleware(TrustedHostMiddleware,allowed_hosts=["localhost","127.0.0.1","testserver"])
     @app.middleware("http")
@@ -36,7 +39,7 @@ def create_app(service, component_links=False, codex=None):
             origin=request.headers.get("origin")
             if origin and origin not in (f"http://{request.headers.get('host')}",f"https://{request.headers.get('host')}"):
                 return JSONResponse({"detail":"Cross-origin workflow start denied"},status_code=403)
-        if (request.url.path.startswith("/api/codex/") or request.url.path == "/api/data/seal") and not secrets.compare_digest(request.headers.get("X-Quant-Session",""),token):
+        if (request.url.path.startswith("/api/codex/") or (request.url.path.startswith("/api/expert/") and request.method=="POST") or request.url.path == "/api/data/seal") and not secrets.compare_digest(request.headers.get("X-Quant-Session",""),token):
             return JSONResponse({"detail":"Local session required"},status_code=403)
         response=await call_next(request)
         response.headers["Cache-Control"]="no-store"
@@ -75,6 +78,20 @@ def create_app(service, component_links=False, codex=None):
     def seal(body:Seal):
         if not body.confirmed:raise HTTPException(403,"Manual confirmation required")
         return invoke(store.seal,body.dataset_id)
+    @app.get("/api/expert/examples")
+    def expert_examples():return expert.examples()
+    @app.post("/api/expert/{action}")
+    async def expert_action(action:str,request:Request):
+        if action not in {"validate","evaluate","compare"}:
+            raise HTTPException(404,"Unknown expert action")
+        if request.headers.get("content-type","").split(";")[0].strip().lower()!="application/json":
+            raise HTTPException(415,"JSON profile required")
+        body=bytearray()
+        async for chunk in request.stream():
+            if len(body)+len(chunk)>MAX_BODY:raise HTTPException(413,"Expert profile too large")
+            body.extend(chunk)
+        try:return await run_in_threadpool(expert.run,action,bytes(body))
+        except ExpertError as exc:raise HTTPException(exc.status,exc.detail)
     def codex_invoke(method,*args):
         if codex is None:raise HTTPException(404,"Codex panel disabled")
         try:return getattr(codex,method)(*args)

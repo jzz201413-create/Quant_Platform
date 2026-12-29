@@ -1,0 +1,870 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "baseline_market",
+  "profile_version": "1.0.0",
+  "title": "市场观察课堂",
+  "description": "基于公开资料的研究配置，非本人、非背书、不知道实际仓位。阈值仅本地教学。",
+  "author_meta": "SYN_CLASSROOM",
+  "non_endorsement": true,
+  "hypotheses": [
+    {
+      "id": "L",
+      "claim_summary": "宏观环境与回报映射可能不稳定",
+      "source_refs": [
+        "AQR"
+      ],
+      "inference": "相同金额若伴随更大价格变化，可能反映承接变弱",
+      "testable_hypothesis": "在相同合成价格路径上降低历史成交额，检验冲击代理是否上升",
+      "observable_inputs": [
+        "relative_amount",
+        "amihud_median"
+      ],
+      "unobservable_gap": "无法观察订单簿、净流入与真实成交成本",
+      "proposed_direction_or_null": null,
+      "falsification_or_uncertainty_rule": "换池或金额漏报时停止判定，机制实验若不符合预期则保留反例",
+      "education_id": "L"
+    },
+    {
+      "id": "T",
+      "claim_summary": "市场心理极端值得关注",
+      "source_refs": [
+        "Marks"
+      ],
+      "inference": "少数大权重公司可能主导指数",
+      "testable_hypothesis": "固定指数路径，降低多数合成收盘价，观察广度是否转弱",
+      "observable_inputs": [
+        "index_return",
+        "pool_breadth"
+      ],
+      "unobservable_gap": "不能确认新闻或投资者心理",
+      "proposed_direction_or_null": null,
+      "falsification_or_uncertainty_rule": "公司行动未经核对时停止判定，机制实验若不符合预期则保留反例",
+      "education_id": "T"
+    },
+    {
+      "id": "R",
+      "claim_summary": "集中风险及跨资产分散失效需要关注",
+      "source_refs": [
+        "Tropin"
+      ],
+      "inference": "持续下跌与双向振荡会造成不同的波动和回撤组合",
+      "testable_hypothesis": "固定终点，改变中间路径，比较波动与回撤的分歧",
+      "observable_inputs": [
+        "index_realized_vol",
+        "index_drawdown"
+      ],
+      "unobservable_gap": "无法预测未来损失或真实风险敞口",
+      "proposed_direction_or_null": null,
+      "falsification_or_uncertainty_rule": "价格序列断裂时停止判定，机制实验若不符合预期则保留反例",
+      "education_id": "R"
+    },
+    {
+      "id": "I",
+      "claim_summary": "经济环境与表现关系可能变化",
+      "source_refs": [
+        "AQR"
+      ],
+      "inference": "截面差距与跨窗口次序衡量不同现象",
+      "testable_hypothesis": "置换前窗行业次序，检验持续性是否变化而当前分化不变",
+      "observable_inputs": [
+        "industry_relative_return_dispersion",
+        "industry_rank_persistence"
+      ],
+      "unobservable_gap": "无法判断行业资金来源",
+      "proposed_direction_or_null": null,
+      "falsification_or_uncertainty_rule": "有效行业数不足或样本变化时停止判定，机制实验若不符合预期则保留反例",
+      "education_id": "I"
+    },
+    {
+      "id": "AR",
+      "claim_summary": "吸收率以主成分解释的变异衡量集中",
+      "source_refs": [
+        "PCA"
+      ],
+      "inference": "减去其他同行后，剩余共动可能集中于少数方向",
+      "testable_hypothesis": "固定行业结构，改变人工共同扰动强度，比较吸收率及收缩诊断",
+      "observable_inputs": [
+        "industry_residual_absorption"
+      ],
+      "unobservable_gap": "不识别杠杆或持仓拥挤",
+      "proposed_direction_or_null": null,
+      "falsification_or_uncertainty_rule": "零方差、缺日或同行不足时停止判定，机制实验若不符合预期则保留反例",
+      "education_id": "AR"
+    }
+  ],
+  "sources": [
+    {
+      "id": "AQR",
+      "publication": "Mapping Investable Return Sources to Macro Environments",
+      "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Alternative-Thinking/Alternative-Thinking-Mapping-Investable-Return-Sources-to-Macro-Environments.pdf",
+      "publication_date_or_unknown": "UNKNOWN",
+      "retrieved_at": "2026-12-30T00:54:30+08:00",
+      "access_scope": "仅据冻结规范转述，时间为本地规范读取时间，原站访问时间未知"
+    },
+    {
+      "id": "PCA",
+      "publication": "Kritzman et al. PCA systemic risk",
+      "url": "https://web.mit.edu/finlunch/Fall10/PCASystemicRisk.pdf",
+      "publication_date_or_unknown": "UNKNOWN",
+      "retrieved_at": "2026-12-30T00:54:30+08:00",
+      "access_scope": "仅据冻结规范转述，时间为本地规范读取时间，原站访问时间未知"
+    },
+    {
+      "id": "Marks",
+      "publication": "Taking the Temperature",
+      "url": "https://www.oaktreecapital.com/insights/memo/taking-the-temperature",
+      "publication_date_or_unknown": "UNKNOWN",
+      "retrieved_at": "2026-12-30T00:54:30+08:00",
+      "access_scope": "仅据冻结规范转述，时间为本地规范读取时间，原站访问时间未知"
+    },
+    {
+      "id": "Tropin",
+      "publication": "Goldman Sachs Exchanges",
+      "url": "https://www.goldmansachs.com/insights/goldman-sachs-exchanges/graham-capital-on-macro-investing-ai-and-market-volatility",
+      "publication_date_or_unknown": "UNKNOWN",
+      "retrieved_at": "2026-12-30T00:54:30+08:00",
+      "access_scope": "仅据冻结规范转述，时间为本地规范读取时间，原站访问时间未知"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "relative_amount",
+      "registry_key": "relative_amount",
+      "algorithm_version": "1.0",
+      "alias": "relative_amount",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "ratio",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "AQR"
+      ],
+      "education_id": "L"
+    },
+    {
+      "id": "amihud_median",
+      "registry_key": "amihud_median",
+      "algorithm_version": "1.0",
+      "alias": "amihud_median",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "abs_log_per_million",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "AQR"
+      ],
+      "education_id": "L"
+    },
+    {
+      "id": "index_return",
+      "registry_key": "index_return",
+      "algorithm_version": "1.0",
+      "alias": "index_return",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "ratio_change",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "Marks"
+      ],
+      "education_id": "T"
+    },
+    {
+      "id": "pool_breadth",
+      "registry_key": "pool_breadth",
+      "algorithm_version": "1.0",
+      "alias": "pool_breadth",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "share",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "Marks"
+      ],
+      "education_id": "T"
+    },
+    {
+      "id": "index_realized_vol",
+      "registry_key": "index_realized_vol",
+      "algorithm_version": "1.0",
+      "alias": "index_realized_vol",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "log_sd",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "Tropin"
+      ],
+      "education_id": "R"
+    },
+    {
+      "id": "index_drawdown",
+      "registry_key": "index_drawdown",
+      "algorithm_version": "1.0",
+      "alias": "index_drawdown",
+      "params": {},
+      "window": 60,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "fraction",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "Tropin"
+      ],
+      "education_id": "R"
+    },
+    {
+      "id": "industry_relative_return_dispersion",
+      "registry_key": "industry_relative_return_dispersion",
+      "algorithm_version": "1.0",
+      "alias": "industry_relative_return_dispersion",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "log_iqr",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "AQR"
+      ],
+      "education_id": "I"
+    },
+    {
+      "id": "industry_rank_persistence",
+      "registry_key": "industry_rank_persistence",
+      "algorithm_version": "1.0",
+      "alias": "industry_rank_persistence",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "spearman",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "AQR"
+      ],
+      "education_id": "I"
+    },
+    {
+      "id": "industry_residual_absorption",
+      "registry_key": "industry_residual_absorption",
+      "algorithm_version": "1.0",
+      "alias": "industry_residual_absorption",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "trace_share",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "PCA"
+      ],
+      "education_id": "AR"
+    },
+    {
+      "id": "turnover_median",
+      "registry_key": "turnover_median",
+      "algorithm_version": "1.0",
+      "alias": "turnover_median",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "vendor_pct",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "AQR"
+      ],
+      "education_id": "L"
+    },
+    {
+      "id": "trade_coverage",
+      "registry_key": "trade_coverage",
+      "algorithm_version": "1.0",
+      "alias": "trade_coverage",
+      "params": {},
+      "window": 5,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "share",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "AQR"
+      ],
+      "education_id": "L"
+    },
+    {
+      "id": "actual_limit_up_share",
+      "registry_key": "actual_limit_up_share",
+      "algorithm_version": "1.0",
+      "alias": "actual_limit_up_share",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "unknown",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "AQR"
+      ],
+      "education_id": "L"
+    },
+    {
+      "id": "actual_limit_down_share",
+      "registry_key": "actual_limit_down_share",
+      "algorithm_version": "1.0",
+      "alias": "actual_limit_down_share",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "unknown",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "AQR"
+      ],
+      "education_id": "L"
+    },
+    {
+      "id": "gap_weak_close_share",
+      "registry_key": "gap_weak_close_share",
+      "algorithm_version": "1.0",
+      "alias": "gap_weak_close_share",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "unknown",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "AQR"
+      ],
+      "education_id": "L"
+    },
+    {
+      "id": "high_turnover_stall_share",
+      "registry_key": "high_turnover_stall_share",
+      "algorithm_version": "1.0",
+      "alias": "high_turnover_stall_share",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "unknown",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "AQR"
+      ],
+      "education_id": "L"
+    },
+    {
+      "id": "formation_tail_head_activity_gap",
+      "registry_key": "formation_tail_head_activity_gap",
+      "algorithm_version": "1.0",
+      "alias": "formation_tail_head_activity_gap",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "unknown",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "AQR"
+      ],
+      "education_id": "L"
+    },
+    {
+      "id": "fixed_pool_amount_hhi",
+      "registry_key": "fixed_pool_amount_hhi",
+      "algorithm_version": "1.0",
+      "alias": "fixed_pool_amount_hhi",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "unknown",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "AQR"
+      ],
+      "education_id": "L"
+    },
+    {
+      "id": "macro_expectations",
+      "registry_key": "macro_expectations",
+      "algorithm_version": "1.0",
+      "alias": "macro_expectations",
+      "params": {},
+      "window": 20,
+      "reference_short": 120,
+      "reference_long": 750,
+      "direction": 1,
+      "units": "unknown",
+      "dependencies": [],
+      "missing_policy": "UNKNOWN",
+      "coverage_gates": 0.8,
+      "source_refs": [
+        "AQR"
+      ],
+      "education_id": "L"
+    }
+  ],
+  "axes": [
+    {
+      "id": "L",
+      "alias": "流动性",
+      "metric_refs": [
+        "relative_amount",
+        "amihud_median"
+      ],
+      "rule": "liquidity",
+      "enabled": true,
+      "lower": 0.2,
+      "upper": 0.8,
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "quality": 0.8,
+      "conflict": "DIVERGENT",
+      "education_id": "L"
+    },
+    {
+      "id": "T",
+      "alias": "趋势参与",
+      "metric_refs": [
+        "index_return",
+        "pool_breadth"
+      ],
+      "rule": "trend",
+      "enabled": true,
+      "lower": 0.2,
+      "upper": 0.8,
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "quality": 0.8,
+      "conflict": "DIVERGENT",
+      "education_id": "T"
+    },
+    {
+      "id": "R",
+      "alias": "风险",
+      "metric_refs": [
+        "index_realized_vol",
+        "index_drawdown"
+      ],
+      "rule": "risk",
+      "enabled": true,
+      "lower": 0.2,
+      "upper": 0.8,
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "quality": 0.8,
+      "conflict": "DIVERGENT",
+      "education_id": "R"
+    },
+    {
+      "id": "I",
+      "alias": "行业结构",
+      "metric_refs": [
+        "industry_relative_return_dispersion",
+        "industry_rank_persistence"
+      ],
+      "rule": "industry",
+      "enabled": true,
+      "lower": 0.2,
+      "upper": 0.8,
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "quality": 0.8,
+      "conflict": "DIVERGENT",
+      "education_id": "I"
+    },
+    {
+      "id": "AR",
+      "alias": "行业残差共振",
+      "metric_refs": [
+        "industry_residual_absorption"
+      ],
+      "rule": "AND",
+      "enabled": true,
+      "lower": 0.2,
+      "upper": 0.8,
+      "weights": [
+        1.0
+      ],
+      "quality": 0.8,
+      "conflict": "DIVERGENT",
+      "education_id": "AR"
+    }
+  ],
+  "gates": {
+    "mode": "SYNTHETIC_ONLY",
+    "min_coverage": 0.8
+  },
+  "risk_overlay": {
+    "enabled": false,
+    "bounded_multiplier": 0.5,
+    "max_factor_deviation": 0.2,
+    "missing_policy": "ABSTAIN"
+  },
+  "validation": {
+    "status": "SYNTHETIC_TESTED",
+    "independent_sample": false,
+    "primary_endpoint": "确定性与无前视",
+    "comparison": "同一合成输入",
+    "coverage_threshold": 0.85,
+    "cost_rules": "实际费用未知",
+    "limitations": "未做真实检验"
+  },
+  "provenance": "E12 EDUCATION V2 35961edf5537cc8d1cf28a45ebdaf55eb14bedbf7e84f633be8ce53bc0617c63",
+  "education": [
+    {
+      "id": "L",
+      "plain_language": {
+        "zh": "成交额放大只表示交易活跃，无法推出资金净流入。",
+        "en": "Higher turnover measures activity. It does not establish net inflows."
+      },
+      "theory": "相同金额若伴随更大价格变化，可能反映承接变弱",
+      "why_it_matters": "同时看活跃度与冲击，避免把热闹误当低摩擦",
+      "assumptions": [
+        "过去与当前金额使用同一单位"
+      ],
+      "alternative_explanations": [
+        "消息冲击会增加双边成交，冲击指标也机械依赖成交额"
+      ],
+      "failure_conditions": [
+        "换池或金额漏报"
+      ],
+      "counterexamples": [
+        "成交额和冲击同时高时出现冲突"
+      ],
+      "source_citations": [
+        "AQR"
+      ],
+      "fact_vs_inference": [
+        "来源事实  规范列出AQR",
+        "公开观点  宏观环境与回报映射可能不稳定",
+        "本地假设  相同金额若伴随更大价格变化，可能反映承接变弱",
+        "代理  relative_amount,amihud_median",
+        "未检验  无法观察订单簿、净流入与真实成交成本"
+      ],
+      "parameter_explanations": [
+        {
+          "name": "lower",
+          "unit": "fraction",
+          "meaning": "低分位上界",
+          "default": 0.2,
+          "allowed_min": 0,
+          "allowed_max": 1,
+          "change_expected_semantics": "升高后更多观测可归为低位",
+          "known_cost_or_risk_tradeoff": "误报和漏报相互权衡，真实成本未知",
+          "limitations": "低界须小于高界，不能按收益选择"
+        },
+        {
+          "name": "upper",
+          "unit": "fraction",
+          "meaning": "高分位下界",
+          "default": 0.8,
+          "allowed_min": 0,
+          "allowed_max": 1,
+          "change_expected_semantics": "升高后更少观测可归为高位",
+          "known_cost_or_risk_tradeoff": "误报和漏报相互权衡，真实成本未知",
+          "limitations": "低界须小于高界，不能按收益选择"
+        }
+      ],
+      "not_investment_advice": true
+    },
+    {
+      "id": "T",
+      "plain_language": {
+        "zh": "指数变化和站上均线的股票比例可以相互印证，也可能分歧。",
+        "en": "Index changes can diverge from participation."
+      },
+      "theory": "少数大权重公司可能主导指数",
+      "why_it_matters": "观察上涨是否广泛，避免把指数当作每只股票",
+      "assumptions": [
+        "指数口径固定且复权价格可比"
+      ],
+      "alternative_explanations": [
+        "行业权重变化也会影响指数"
+      ],
+      "failure_conditions": [
+        "公司行动未经核对"
+      ],
+      "counterexamples": [
+        "指数上涨但多数股票在均线下"
+      ],
+      "source_citations": [
+        "Marks"
+      ],
+      "fact_vs_inference": [
+        "来源事实  规范列出Marks",
+        "公开观点  市场心理极端值得关注",
+        "本地假设  少数大权重公司可能主导指数",
+        "代理  index_return,pool_breadth",
+        "未检验  不能确认新闻或投资者心理"
+      ],
+      "parameter_explanations": [
+        {
+          "name": "lower",
+          "unit": "fraction",
+          "meaning": "低分位上界",
+          "default": 0.2,
+          "allowed_min": 0,
+          "allowed_max": 1,
+          "change_expected_semantics": "升高后更多观测可归为低位",
+          "known_cost_or_risk_tradeoff": "误报和漏报相互权衡，真实成本未知",
+          "limitations": "低界须小于高界，不能按收益选择"
+        },
+        {
+          "name": "upper",
+          "unit": "fraction",
+          "meaning": "高分位下界",
+          "default": 0.8,
+          "allowed_min": 0,
+          "allowed_max": 1,
+          "change_expected_semantics": "升高后更少观测可归为高位",
+          "known_cost_or_risk_tradeoff": "误报和漏报相互权衡，真实成本未知",
+          "limitations": "低界须小于高界，不能按收益选择"
+        }
+      ],
+      "not_investment_advice": true
+    },
+    {
+      "id": "R",
+      "plain_language": {
+        "zh": "波动描述起伏，回撤描述距高点多远。",
+        "en": "Volatility and drawdown describe different risks."
+      },
+      "theory": "持续下跌与双向振荡会造成不同的波动和回撤组合",
+      "why_it_matters": "分开识别两种已发生的风险",
+      "assumptions": [
+        "固定指数日历完整"
+      ],
+      "alternative_explanations": [
+        "急速反弹也会推高波动"
+      ],
+      "failure_conditions": [
+        "价格序列断裂"
+      ],
+      "counterexamples": [
+        "缓慢下跌可以伴随低波动和深回撤"
+      ],
+      "source_citations": [
+        "Tropin"
+      ],
+      "fact_vs_inference": [
+        "来源事实  规范列出Tropin",
+        "公开观点  集中风险及跨资产分散失效需要关注",
+        "本地假设  持续下跌与双向振荡会造成不同的波动和回撤组合",
+        "代理  index_realized_vol,index_drawdown",
+        "未检验  无法预测未来损失或真实风险敞口"
+      ],
+      "parameter_explanations": [
+        {
+          "name": "lower",
+          "unit": "fraction",
+          "meaning": "低分位上界",
+          "default": 0.2,
+          "allowed_min": 0,
+          "allowed_max": 1,
+          "change_expected_semantics": "升高后更多观测可归为低位",
+          "known_cost_or_risk_tradeoff": "误报和漏报相互权衡，真实成本未知",
+          "limitations": "低界须小于高界，不能按收益选择"
+        },
+        {
+          "name": "upper",
+          "unit": "fraction",
+          "meaning": "高分位下界",
+          "default": 0.8,
+          "allowed_min": 0,
+          "allowed_max": 1,
+          "change_expected_semantics": "升高后更少观测可归为高位",
+          "known_cost_or_risk_tradeoff": "误报和漏报相互权衡，真实成本未知",
+          "limitations": "低界须小于高界，不能按收益选择"
+        }
+      ],
+      "not_investment_advice": true
+    },
+    {
+      "id": "I",
+      "plain_language": {
+        "zh": "行业之间差距大，不代表领先行业一直相同。",
+        "en": "Dispersion and leadership persistence differ."
+      },
+      "theory": "截面差距与跨窗口次序衡量不同现象",
+      "why_it_matters": "避免把一次分化当作持续领先",
+      "assumptions": [
+        "形成行业已冻结且两窗名单一致"
+      ],
+      "alternative_explanations": [
+        "行业划分与共同冲击可能主导排序"
+      ],
+      "failure_conditions": [
+        "有效行业数不足或样本变化"
+      ],
+      "counterexamples": [
+        "两窗差距相等但行业名次倒转"
+      ],
+      "source_citations": [
+        "AQR"
+      ],
+      "fact_vs_inference": [
+        "来源事实  规范列出AQR",
+        "公开观点  经济环境与表现关系可能变化",
+        "本地假设  截面差距与跨窗口次序衡量不同现象",
+        "代理  industry_relative_return_dispersion,industry_rank_persistence",
+        "未检验  无法判断行业资金来源"
+      ],
+      "parameter_explanations": [
+        {
+          "name": "lower",
+          "unit": "fraction",
+          "meaning": "低分位上界",
+          "default": 0.2,
+          "allowed_min": 0,
+          "allowed_max": 1,
+          "change_expected_semantics": "升高后更多观测可归为低位",
+          "known_cost_or_risk_tradeoff": "误报和漏报相互权衡，真实成本未知",
+          "limitations": "低界须小于高界，不能按收益选择"
+        },
+        {
+          "name": "upper",
+          "unit": "fraction",
+          "meaning": "高分位下界",
+          "default": 0.8,
+          "allowed_min": 0,
+          "allowed_max": 1,
+          "change_expected_semantics": "升高后更少观测可归为高位",
+          "known_cost_or_risk_tradeoff": "误报和漏报相互权衡，真实成本未知",
+          "limitations": "低界须小于高界，不能按收益选择"
+        }
+      ],
+      "not_investment_advice": true
+    },
+    {
+      "id": "AR",
+      "plain_language": {
+        "zh": "共振高说明共同变化集中，不能推断机构共同持仓。",
+        "en": "Concentration is not evidence of common ownership."
+      },
+      "theory": "减去其他同行后，剩余共动可能集中于少数方向",
+      "why_it_matters": "帮助检查表面的分散是否掩盖共同波动",
+      "assumptions": [
+        "同一名单和行业，二十一日价格完整"
+      ],
+      "alternative_explanations": [
+        "同行去均值引入机械负相关，收缩强度与短样本也会改变结果"
+      ],
+      "failure_conditions": [
+        "零方差、缺日或同行不足"
+      ],
+      "counterexamples": [
+        "共同消息可以提高共振而没有任何机构同仓"
+      ],
+      "source_citations": [
+        "PCA"
+      ],
+      "fact_vs_inference": [
+        "来源事实  规范列出PCA",
+        "公开观点  吸收率以主成分解释的变异衡量集中",
+        "本地假设  减去其他同行后，剩余共动可能集中于少数方向",
+        "代理  industry_residual_absorption",
+        "未检验  不识别杠杆或持仓拥挤"
+      ],
+      "parameter_explanations": [
+        {
+          "name": "lower",
+          "unit": "fraction",
+          "meaning": "低分位上界",
+          "default": 0.2,
+          "allowed_min": 0,
+          "allowed_max": 1,
+          "change_expected_semantics": "升高后更多观测可归为低位",
+          "known_cost_or_risk_tradeoff": "误报和漏报相互权衡，真实成本未知",
+          "limitations": "低界须小于高界，不能按收益选择"
+        },
+        {
+          "name": "upper",
+          "unit": "fraction",
+          "meaning": "高分位下界",
+          "default": 0.8,
+          "allowed_min": 0,
+          "allowed_max": 1,
+          "change_expected_semantics": "升高后更少观测可归为高位",
+          "known_cost_or_risk_tradeoff": "误报和漏报相互权衡，真实成本未知",
+          "limitations": "低界须小于高界，不能按收益选择"
+        }
+      ],
+      "not_investment_advice": true
+    }
+  ]
+}

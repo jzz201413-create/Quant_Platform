@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "mode": "SYNTHETIC_ONLY",
+  "fixture": "SYN_CLASSROOM_V1",
+  "days": 201,
+  "asof": "2030-10-09T17:00:00+08:00",
+  "formation_date": "2030-01-01",
+  "formation_available_at": "2030-01-01T16:00:00+08:00",
+  "pool_hash": "b68e011e5b72a18debcc665dc061c5f7721364317ecb1cd305fa49a690c5d690",
+  "calendar_hash": "bdbc9ae05f2a6de66040445c1f1f2e6555c8faba612654833e7e289b2d18a343",
+  "industry_snapshot_hash": "8cf6a1b814ddc3e28793305c2b3575a73450bbfe004e0e01db31eabc6b6b7dce",
+  "license_audit_hash": "3ac6f6bd6582074244e41dba01e8adbe85d9fb134aa2283b1ec9ec608f2c4edb",
+  "availability_hash": "86ae654898974cb008614870a38c26583467671c6cc1ab36ce53cc2e199aa906",
+  "adjustment": "SYN_QFQ",
+  "action_audit_hash": null,
+  "limit_audit_hash": null,
+  "registry_hash": "c83542e7d4ebcc39e8bf260984fcb625380959b37b4ed0c970b998cf7aac725b",
+  "profile_sha": "BIND_AT_EVALUATION",
+  "data_sha": "b2bfd46dfdac2b5f950b08dadcb6b5540ff3b91242de78143e97958ab0457187"
+}
