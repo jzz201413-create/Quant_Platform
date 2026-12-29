@@ -13,7 +13,8 @@ import time
 from functools import wraps
 from typing import Any
 
-from providers.exceptions import ProviderContractError, ProviderError, ProviderNotConfiguredError, ProviderNotFoundError
+from providers.exceptions import (ProviderAccessDeniedError, ProviderContractError, ProviderError,
+                                  ProviderNotConfiguredError, ProviderNotFoundError, access_denied_status)
 
 
 class ProviderRuntimeError(RuntimeError):
@@ -71,6 +72,11 @@ class ManagedProvider:
                 except (ProviderContractError, ProviderNotConfiguredError, ProviderNotFoundError, TypeError, ValueError):
                     raise
                 except Exception as exc:
+                    denied = access_denied_status(exc)
+                    if denied is not None:
+                        if isinstance(exc, ProviderAccessDeniedError):
+                            raise
+                        raise ProviderAccessDeniedError(denied) from exc
                     retryable = isinstance(exc, (OSError, TimeoutError, ConnectionError, ProviderError))
                     if not retryable or attempt + 1 >= attempts:
                         raise

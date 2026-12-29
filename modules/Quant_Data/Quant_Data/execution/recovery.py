@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping, Type
 
 from .locks import FileLock
+from providers.exceptions import access_denied_status
 
 
 class RecoveryError(RuntimeError):
@@ -47,7 +48,7 @@ class RetryPolicy:
             raise TypeError("exception_types 必须由异常类型组成。")
 
     def allows(self, error: BaseException, retry_number: int) -> bool:
-        if retry_number > self.max_retries:
+        if retry_number > self.max_retries or access_denied_status(error) is not None:
             return False
         if not self.exception_types:
             return isinstance(error, Exception)

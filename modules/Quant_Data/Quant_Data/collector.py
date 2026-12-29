@@ -31,6 +31,7 @@ from contextlib import contextmanager
 from execution.locks import ResourceLockManager
 
 from providers.factory import create_provider
+from providers.exceptions import ProviderAccessDeniedError, access_denied_status
 from providers.models import normalize_adjustment, validate_market_daily_frame
 import pandas as pd
 
@@ -308,6 +309,12 @@ def fetch_with_retry(
             )
 
         except Exception as exc:
+
+            denied = access_denied_status(exc)
+            if denied is not None:
+                if isinstance(exc, ProviderAccessDeniedError):
+                    raise
+                raise ProviderAccessDeniedError(denied) from exc
 
             print(
                 f"  请求失败 [{attempt + 1}/{retries + 1}]："
@@ -977,6 +984,11 @@ def collect_stocks(stocks, research_start, research_end, adjust, strategy_code=1
                                     None, "FAILED", 0, dataset, str(exc))
             except Exception as log_exc:
                 print(f"  DuckDB 失败日志写入失败：{log_exc}")
+            denied = access_denied_status(exc)
+            if denied is not None:
+                if isinstance(exc, ProviderAccessDeniedError):
+                    raise
+                raise ProviderAccessDeniedError(denied) from exc
         if delay:
             time.sleep(delay)
     # Keep the historical aggregate counters for callers, but also expose the
@@ -1170,6 +1182,12 @@ def main():
             except Exception as log_exc:
 
                 print(f"  失败日志写入异常：{log_exc}")
+
+            denied = access_denied_status(exc)
+            if denied is not None:
+                if isinstance(exc, ProviderAccessDeniedError):
+                    raise
+                raise ProviderAccessDeniedError(denied) from exc
 
         time.sleep(args.delay)
 
