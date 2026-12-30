@@ -84,8 +84,9 @@ def run_workflow(workspace,modules,profile_id,run_id=None,progress=lambda *args:
         revisions=component_revisions(modules)
         root.mkdir(parents=True,exist_ok=False)
         (root/"logs").mkdir();(root/"configs").mkdir()
-        registry.create(run_id,profile_id);registry.status(run_id,"RUNNING")
-        write_json(root/"configs"/"profile.json",profile)
+        # The registry row belongs to this run only after a successful create.
+        # Keep all subsequent preparation within the terminal failure boundary.
+        registry.create(run_id,profile_id)
         stages=[]
         def stage(ordinal,name,fn):
             registry.start_stage(run_id,ordinal,name);progress(name,"RUNNING")
@@ -100,6 +101,8 @@ def run_workflow(workspace,modules,profile_id,run_id=None,progress=lambda *args:
             progress(name,"COMPLETE")
             return artifact
         try:
+            registry.status(run_id,"RUNNING")
+            write_json(root/"configs"/"profile.json",profile)
             data=profile["data"];sources=input_inventory(data);digest=stable_hash(sources)
             def check_component_sources():
                 if component_revisions(modules)!=revisions:raise ValueError("Component source changed during workflow; rerun after edits")
@@ -166,5 +169,10 @@ def run_workflow(workspace,modules,profile_id,run_id=None,progress=lambda *args:
             return manifest
         except Exception as exc:
             registry.status(run_id,"FAILED",str(exc)[:600])
-            write_json(root/"failure.json",{"run_id":run_id,"status":"FAILED","error":str(exc)[:600],"completed_stages":stages})
+            try:
+                write_json(root/"failure.json",{"run_id":run_id,"status":"FAILED","error":str(exc)[:600],"completed_stages":stages})
+            except OSError as evidence_error:
+                # A second filesystem failure must not replace the original error.
+                # The registry already records the terminal state when writable.
+                exc.add_note(f"Failure evidence could not be written: {evidence_error}")
             raise
