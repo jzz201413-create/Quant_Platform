@@ -19,6 +19,7 @@ def main():
     s.add_argument("--read-data",action="store_true");s.add_argument("--no-seal",action="store_true")
     s=sub.add_parser("dashboard");s.add_argument("--port",type=int,default=8760);s.add_argument("--with-modules",action="store_true")
     s.add_argument("--codex",action=argparse.BooleanOptionalAction,default=True);s.add_argument("--codex-write",action="store_true",help="Explicitly enable scoped additive MCP research tools; sealing remains manual")
+    s.add_argument("--expert-constraints",action="store_true",help="Enable isolated SYNTHETIC_ONLY constraint teaching action; default off")
     args=p.parse_args()
     workspace=(args.workspace or Path("plugin-work" if args.command=="mcp" and args.plugin_dev else "work")).resolve();modules=Modules(args.modules.resolve())
     if args.command=="register-profile":result={"profile":args.name,"saved":str(register_profile(workspace,args.name,args.config))}
@@ -31,7 +32,7 @@ def main():
         build_server(ResearchService(workspace,modules),args.allow_start,args.port,args.allow_ingest,args.plugin_dev,args.read_data,args.no_seal).run(args.transport);return
     else:
         from .dashboard import serve
-        serve(workspace,modules,args.port,args.with_modules,args.codex,args.codex_write);return
+        serve(workspace,modules,args.port,args.with_modules,args.codex,args.codex_write,args.expert_constraints);return
     print(json.dumps(result,indent=2,ensure_ascii=False))
 
 if __name__=="__main__":main()

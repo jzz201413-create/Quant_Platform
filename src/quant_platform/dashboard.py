@@ -27,10 +27,10 @@ class Seal(BaseModel):
     dataset_id: str
     confirmed: bool
 
-def create_app(service, component_links=False, codex=None, expert=None):
+def create_app(service, component_links=False, codex=None, expert=None, expert_constraints=False):
     token=secrets.token_urlsafe(32)
     store=DatasetStore(service.workspace)
-    expert=expert if expert is not None else ExpertService(service.modules)
+    expert=expert if expert is not None else ExpertService(service.modules,constraint_enabled=expert_constraints)
     app=FastAPI(title="Quant Platform",docs_url=None,redoc_url=None,openapi_url=None)
     app.add_middleware(TrustedHostMiddleware,allowed_hosts=["localhost","127.0.0.1","testserver"])
     @app.middleware("http")
@@ -82,7 +82,7 @@ def create_app(service, component_links=False, codex=None, expert=None):
     def expert_examples():return expert.examples()
     @app.post("/api/expert/{action}")
     async def expert_action(action:str,request:Request):
-        if action not in {"validate","evaluate","compare"}:
+        if action not in {"validate","evaluate","compare"} and not (action=="evaluate_intent" and getattr(expert,"constraint_enabled",False) is True):
             raise HTTPException(404,"Unknown expert action")
         if request.headers.get("content-type","").split(";")[0].strip().lower()!="application/json":
             raise HTTPException(415,"JSON profile required")
@@ -122,7 +122,7 @@ def _stop(p):
         try:p.wait(timeout=5)
         except subprocess.TimeoutExpired:p.kill();p.wait()
 
-def serve(workspace,modules,port=8760,with_modules=False,codex_enabled=True,codex_write=False):
+def serve(workspace,modules,port=8760,with_modules=False,codex_enabled=True,codex_write=False,expert_constraints=False):
     service=ResearchService(workspace,modules)
     if port in (8765,8766,8767) and with_modules:raise ValueError("Central and module ports must differ")
     with ExitStack() as stack:
@@ -140,4 +140,4 @@ def serve(workspace,modules,port=8760,with_modules=False,codex_enabled=True,code
                 stack.callback(_stop,process)
         bridge=CodexBridge(workspace,modules.root,codex_write) if codex_enabled else None
         if bridge:stack.callback(bridge.close)
-        uvicorn.run(create_app(service,with_modules,bridge),host="127.0.0.1",port=port)
+        uvicorn.run(create_app(service,with_modules,bridge,expert_constraints=expert_constraints),host="127.0.0.1",port=port)

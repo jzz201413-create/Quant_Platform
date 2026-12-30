@@ -34,7 +34,15 @@ def main():
         if key in ('evaluate','compare'): ap.add_argument('--input',required=True)
         if key=='evaluate': ap.add_argument('--format',choices=['json','zh','en'],default='json')
         if key=='compare': ap.add_argument('--other',required=True)
+    sandbox=sub.add_parser('evaluate_intent',help='Synthetic from-cash constraint sandbox (stdin only)')
+    sandbox.add_argument('--enable-constraints',action='store_true')
     args=parser.parse_args()
+    if args.action=='evaluate_intent':
+        check(args.enable_constraints,'UNSAFE_CONFIG','feature flag')
+        from .constraint_bridge import evaluate_intent,SandboxError,MAX_BODY
+        try:return evaluate_intent(sys.stdin.buffer.read(MAX_BODY+1))
+        except SandboxError as exc:
+            raise Reject(exc.detail['error'],exc.detail['path'],'Synthetic constraint rejected') from None
     if args.action=='validate': return validate(read(args.profile))
     if args.action=='import': return freeze(read(args.profile),args.dest)
     p=frozen(args.profile)

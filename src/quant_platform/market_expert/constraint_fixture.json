@@ -1,0 +1,44 @@
+{
+  "mode": "SYNTHETIC_ONLY",
+  "intent": "FROM_CASH",
+  "enabled": true,
+  "nav": "10000.00",
+  "positions": [
+    {
+      "id": "SYN_A",
+      "weight": "0.40",
+      "capacity_status": "KNOWN",
+      "capacity": "2500",
+      "evidence_id": "SYN_CAP_A"
+    },
+    {
+      "id": "SYN_B",
+      "weight": "0.30",
+      "capacity_status": "UNKNOWN",
+      "capacity": null,
+      "evidence_id": "SYN_CAP_B"
+    },
+    {
+      "id": "SYN_C",
+      "weight": "0.20",
+      "capacity_status": "HALT",
+      "capacity": "0",
+      "evidence_id": "SYN_CAP_C"
+    },
+    {
+      "id": "SYN_D",
+      "weight": "0.10",
+      "capacity_status": "KNOWN",
+      "capacity": "1000",
+      "evidence_id": "SYN_CAP_D"
+    }
+  ],
+  "risk": {
+    "gross_cap": "0.5",
+    "evidence_id": "SYN_R"
+  },
+  "liquidity": {
+    "turnover_budget_fraction": "0.3",
+    "evidence_id": "SYN_L"
+  }
+}

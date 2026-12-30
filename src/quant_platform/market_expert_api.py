@@ -14,19 +14,36 @@ class ExpertError(Exception):
     def __init__(self,status,detail):self.status=status;self.detail=detail
 
 class ExpertService:
-    def __init__(self,modules=None,python_path=None):
+    def __init__(self,modules=None,python_path=None,constraint_enabled=False):
         self.lock=Lock();self.python=None
+        self.constraint_enabled=(constraint_enabled is True)
         try:
             p=Path(python_path or modules.python("Quant_Factor"))
             if p.is_file():self.python=p.absolute()
         except (AttributeError,ValueError,OSError,KeyError):pass
 
     def examples(self):
-        if not self.python:return {"available":False,"mode":"SYNTHETIC_ONLY","reason":"Local Factor interpreter unavailable"}
-        return {"available":True,"mode":"SYNTHETIC_ONLY","frozen_examples":[json.loads((ROOT/"profiles"/n).read_text("utf-8")) for n in ("baseline_market_v1.json","classroom_v2.json")],
-                "execution_allowed":False,"real_allowed":False}
+        if not self.python:
+            result={"available":False,"mode":"SYNTHETIC_ONLY","reason":"Local Factor interpreter unavailable"}
+        else:
+            result={"available":True,"mode":"SYNTHETIC_ONLY","frozen_examples":[json.loads((ROOT/"profiles"/n).read_text("utf-8")) for n in ("baseline_market_v1.json","classroom_v2.json")],
+                    "execution_allowed":False,"real_allowed":False}
+        if self.constraint_enabled:
+            from .market_expert.constraint_bridge import constraint_examples, SandboxError
+            try: result["constraint_sandbox"]=constraint_examples()
+            except (SandboxError,OSError):result["constraint_sandbox"]={"available":False,"reason":"Synthetic constraint integrity check failed"}
+        return result
 
     def run(self,action,body):
+        if action=="evaluate_intent" and self.constraint_enabled:
+            if type(body) is not bytes or not 0<len(body)<=MAX_BODY:raise ExpertError(422,"Invalid expert request")
+            if not self.lock.acquire(blocking=False):raise ExpertError(409,"Expert calculation already running")
+            try:
+                from .market_expert.constraint_bridge import evaluate_intent, SandboxError
+                try:return evaluate_intent(body)
+                except SandboxError as exc:raise ExpertError(exc.status,exc.detail)
+                except (OSError,ValueError,TypeError,OverflowError,RecursionError):raise ExpertError(503,"Local synthetic constraint unavailable")
+            finally:self.lock.release()
         if not self.python:raise ExpertError(503,"Local Factor interpreter unavailable")
         if action not in {"validate","evaluate","compare"} or type(body) is not bytes or not 0<len(body)<=MAX_BODY:
             raise ExpertError(422,"Invalid expert request")
